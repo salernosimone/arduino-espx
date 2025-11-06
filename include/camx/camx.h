@@ -9,6 +9,7 @@
 #include "./model.h"
 #include "./quality.h"
 #include "./sensor.h"
+#include "./cropresize.h"
 #include "./image.h"
 
 using espx::camx::Pixformat;
@@ -17,6 +18,7 @@ using espx::camx::Sensor;
 using espx::camx::Model;
 using espx::camx::Quality;
 using espx::camx::Image;
+using espx::camx::CropResize;
 
 /**
  * Use camera with a fluent interface
@@ -30,13 +32,18 @@ public:
     Model model;
     Quality quality;
     Sensor sensor;
+    CropResize<Camx> crop;
     Image frame;
     QueueHandle_t queue;
 
     /**
      * Constructor
      */
-    Camx() : fb(NULL), mutex(NULL), runningInBackground(false) {
+    Camx() :
+        fb(NULL),
+        mutex(NULL),
+        crop(this),
+        runningInBackground(false) {
         defaultConfig();
     }
 

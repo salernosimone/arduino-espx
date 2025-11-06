@@ -115,6 +115,18 @@ namespace espx::camx {
             remember(resolution.c_str());
         }
 
+        /**
+         * Only list resolutions that support crop
+         */
+        void promptEnabledForCrop() {
+            String choices[3] = {"CIF", "SVGA", "UXGA"};
+
+            const int choice = promptChoice("Select a resolution", choices, 3);
+            const String resolution = choices[choice];
+
+            remember(resolution.c_str());
+        }
+
         inline void yolo() { set("YOLO"); }
 
         inline void qqvga() { set("QQVGA"); }
